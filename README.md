@@ -21,7 +21,7 @@ Required packages are installable with the following command:
 
     sudo python3 -m pip install -r requirements.txt
 
-Required Python version: 3.6+, tested with 3.9.9
+Required Python version: 3.12+, tested with 3.13
 
     sudo python3 WFCServerSwitcher.py
 
@@ -29,7 +29,7 @@ Note: `python3` is assumed to be the name of your python binary, if it is not th
 
 ## Building on Windows
 
-- Install Python 3.6+ (preferably 3.9). Make sure to install the x86 version for 32 bit targets. 
+- Install Python 3.12+ (preferably 3.13). Make sure to install the x86 version for 32 bit targets. 
 
 - Install all requirements via the following command as an administrator
 

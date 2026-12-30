@@ -1,4 +1,5 @@
-# sudomemoDNS
+# WFCServerSwitcher
+# Forked from sudomemoDNS v1.2
 
 from datetime import datetime
 from json import loads
@@ -17,7 +18,7 @@ from requests.exceptions import Timeout
 def get_platform():
     platforms = {
         'linux1': 'Linux',
-        'linux2': 'Linux',
+        'linux2': 'Linux', #why do we need 2 linuxes??
         'darwin': 'macOS',
         'win32': 'Windows'
     }
@@ -25,9 +26,16 @@ def get_platform():
         return platform
 
     return platforms[platform]
+    
+servers = {
+    1: "178.62.43.212",        # wiimmfi
+    2: "141.147.076.115",      # RexiMemo
+    3: "77.42.8.112",          # Harmony
+    4: "104.248.000.110"       # Sudomemo
+}
 
 
-SUDOMEMODNS_VERSION = "1.2.1"
+WFCSWITCH_VERSION = "1.0"
 
 
 # Adds preceding zeros to IP addresses
@@ -51,19 +59,19 @@ def get_ip():
 
 
 EPOCH = datetime(1970, 1, 1)
-SERIAL = int((datetime.utcnow() - EPOCH).total_seconds())
+SERIAL = int((datetime.now(datetime.UTC) - EPOCH).total_seconds())
 MY_IP = get_ip()
 
-print("+===============================+")
-print("|      Sudomemo DNS Server      |")
-print(f"|         Version {SUDOMEMODNS_VERSION}         |")
-print("+===============================+\n")
+print("+------------+ ^ +------------+")
+print("|      WFCServerSwitcher      |")
+print(f"|         Version {WFCSWITCH_VERSION}         |")
+print("+------------+ ^ +------------+\n")
 
-print("== Welcome to sudomemoDNS! ==")
 print(
-    "This server will allow you to connect to Sudomemo when your Internet Service Provider does not work with custom DNS.\n")
+    "This server will a
+    "This server will allow you to connect to any replacement Nintendo server when your Internet Service Provider does not work with custom DNS.\n")
 
-print("== How To Use ==")
+print("=+ HOW TO USE +=")
 print("First, make sure that your console is connected to the same network as this computer.\n")
 
 print("Then, put these settings in for DNS on your console:")
@@ -73,9 +81,32 @@ print("Secondary DNS: 008.008.008.008")
 print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n")
 
 print("== Getting Help ==")
-print("Need help? Visit our Discord server or check out https://support.sudomemo.net\n")
+print("Need help? Add me on Discord @acrust and I will try my best to assist you.\n")
 
-print("[INFO] Starting sudomemoDNS...")
+print("[INFO] Starting WFCServerSwitcher...")
+
+print("------------------------------\n")
+print("Select the server you'd like to connect to... (1-4)")
+print("1. Wiimmfi / Kaeru\n2. RexiMemo\n3. Harmony\n4. Sudomemo\n\n")
+
+schoice = int() #im a noob to python, is initializing this needed?
+
+#ask user for their choice and keep it in a LOOP until they pick something right
+while True:
+    try:
+        choice = int(input("Choice: "))
+        if choice > 0 and choice < 5:
+            schoice = choice
+            break  # ensure the input is 1-4, if more servers are added this is gonna need to be updated.
+        print("Invalid choice! Please select a value between 1 and 4.\n")
+    except ValueError:
+        print("Invalid choice! Please select a value between 1 and 4.\n")
+
+if schoice == 1:
+    print("\n+============== NOTICE!! ==============+")
+    print("\nNOTICE! If your connection uses WPA/WPA2 security, you will ONLY be able to connect with DSi-Enhanced games (e.g. Pokémon Black/White/B2/W2)")
+    print("\nIn order to connect with other DS titles, you MUST set your network security to Open or WEP. Do note that this is impossible with some modern routers and a workaround may be required.\n")
+    print("\n+======================================+\n")
 
 TYPE_LOOKUP = {
     A: QTYPE.A,
@@ -90,7 +121,7 @@ TYPE_LOOKUP = {
 
 # Can't seem to turn off DNSLogger with a None type so let's just null it out with a dummy function
 
-class SudomemoDNSLogger(object):
+class WFCDNSLogger(object):
     def log_recv(self, handler, data):
         pass
 
@@ -165,18 +196,22 @@ class Record:
 ZONES = {}
 
 try:
-    get_zones = get("https://www.sudomemo.net/api/dns_zones.json",
-                    headers={'User-Agent': 'SudomemoDNS/' + SUDOMEMODNS_VERSION + ' (' + get_platform() + ')'})
+    get_zones = [
+    {"type": "a", "name": "flipnote.hatena.com", "value": servers[schoice]},
+    {"type": "a", "name": "ugomemo.hatena.ne.jp", "value": servers[schoice]},
+    {"type": "a", "name": "nas.nintendowifi.net", "value": servers[schoice]},
+    {"type": "p", "name": "conntest.nintendowifi.net", "value":"conntest.nintendowifi.net"},
+    ]
 except Timeout:
-    print("[ERROR] Unable to load DNS data: Connection to Sudomemo timed out. Are you connected to the Internet?")
+    print("[ERROR] Unable to load DNS data: Connection timed out. Are you connected to the Internet?")
 except RequestException as e:
     print("[ERROR] Unable load DNS data.")
     print("[ERROR] Exception: ", e)
     exit(1)
 try:
-    zones = loads(get_zones.text)
+    zones = get_zones
 except ValueError as e:
-    print("[ERROR] Unable load DNS data: Invalid response from server. Check that you can visit sudomemo.net")
+    print("[ERROR] Unable load DNS data: Invalid response from server. Check that you can visit the server.")
 
 for zone in zones:
     if zone["type"] == "a":
@@ -215,7 +250,7 @@ class Resolver:
 
 
 resolver = Resolver()
-dnsLogger = SudomemoDNSLogger()
+dnsLogger = WFCDNSLogger()
 
 print("[INFO] Detected operating system:", get_platform())
 
@@ -243,7 +278,7 @@ except PermissionError:
     print("[ERROR] Permission error: Check that you are running this as an administrator or root")
     exit(1)
 
-print("[INFO] sudomemoDNS is ready. Now waiting for DNS requests from your console...")
+print("[INFO] WFCServerSwitcher is ready. Now waiting for DNS requests from your console...")
 
 if __name__ == '__main__':
     for s in servers:
