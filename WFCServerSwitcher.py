@@ -1,7 +1,7 @@
 # WFCServerSwitcher
 # Forked from sudomemoDNS v1.2
 
-from datetime import datetime
+from datetime import datetime, UTC
 from json import loads
 from socket import socket, AF_INET, SOCK_DGRAM, gethostbyname
 from sys import platform
@@ -58,8 +58,7 @@ def get_ip():
     return IP
 
 
-EPOCH = datetime(1970, 1, 1)
-SERIAL = int((datetime.now(datetime.UTC) - EPOCH).total_seconds())
+SERIAL = int(datetime.now(UTC).timestamp())
 MY_IP = get_ip()
 
 print("+------------+ ^ +------------+")
@@ -67,9 +66,8 @@ print("|      WFCServerSwitcher      |")
 print(f"|         Version {WFCSWITCH_VERSION}         |")
 print("+------------+ ^ +------------+\n")
 
-print(
-    "This server will a
-    "This server will allow you to connect to any replacement Nintendo server when your Internet Service Provider does not work with custom DNS.\n")
+print("This server will allow you to rapidly switch between replacement Nintendo/Flipnote servers.\n")
+print("It will also enable you to connect to any replacement server when your Internet Service Provider does not work with custom DNS.\n")
 
 print("=+ HOW TO USE +=")
 print("First, make sure that your console is connected to the same network as this computer.\n")

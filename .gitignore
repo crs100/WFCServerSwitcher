@@ -1,8 +1,8 @@
 .idea/
 __pycache__/
-sudomemoDNS.build/
-sudomemoDNS.dist/
-sudomemoDNS.onefile-build/
+WFCServerSwitcher.build/
+WFCServerSwitcher.dist/
+WFCServerSwitcher.onefile-build/
 
-sudomemoDNS.exe
+WFCServerSwitcher.exe
 
