@@ -1,7 +1,7 @@
 WFCServerSwitcher, forked from sudomemoDNS v1.2
 
 
-### ### This server will allow a user to rapidly switch between replacement Nintendo/Flipnote servers, without the need to enter Settings every time they wish to change the server. Also allows you to connect when your Internet Service Provider restricts your ability to use custom DNS.
+### This server will allow a user to rapidly switch between replacement Nintendo/Flipnote servers, without the need to enter Settings every time they wish to change the server. Also allows you to connect when your Internet Service Provider restricts your ability to use custom DNS.
 
 ## Setup
 
