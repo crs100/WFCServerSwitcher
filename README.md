@@ -1,5 +1,8 @@
-![sudomemoDNS Logo](/sudomemoDNS_banner.png)
-### This server will allow you to connect to Sudomemo when your Internet Service Provider does not work with custom DNS.
+WFCServerSwitcher, forked from sudomemoDNS v1.2
+
+-
+
+### ### This server will allow a user to rapidly switch between replacement Nintendo/Flipnote servers, without the need to enter Settings every time they wish to change the server. Also allows you to connect when your Internet Service Provider restricts your ability to use custom DNS.
 
 ## Setup
 
@@ -7,7 +10,7 @@ The setup process does not differ from what is shown at https://flipnot.es/setup
 
 First, make sure that your console is connected to the same network as this computer.
 
-Please submit any issues to Sudomemo Support.
+If you have any issues, please 
 
 ## Running on Windows:
 
@@ -21,32 +24,9 @@ Required packages are installable with the following command:
 
 Required Python version: 3.6+, tested with 3.9.9
 
-    sudo python3 sudomemoDNS.py
+    sudo python3 WFCServerSwitcher.py
 
 Note: `python3` is assumed to be the name of your python binary, if it is not then it will need to be substituted with the name and/or path of your binary.
-
-## What you'll see when it starts up
-
-    +===============================+
-    |      Sudomemo DNS Server      |
-    |         Version 1.2.1         |
-    +===============================+
-
-    == Welcome to sudomemoDNS! ==
-    This server will allow you to connect to Sudomemo when your Internet Service Provider does
-    not work with custom DNS.
-
-    == How To Use ==
-    First, make sure that your console is connected to the same network as this computer.
-
-    Then, put these settings in for DNS on your console:
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    Primary DNS:   XXX.XXX.XXX.XXX (NOTE: This value will be unique when you run the program)
-    Secondary DNS: 008.008.008.008
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-    == Getting Help ==
-    Need help? Visit our Discord server or check out https://support.sudomemo.net
 
 ## Building on Windows
 
@@ -61,7 +41,7 @@ python -m pip install -r requirements.txt nuitka zstandard
 - Run the following (answer yes to any prompts):
 
 ```shell
-python -m nuitka --standalone --onefile --windows-icon-from-ico=sudomemoDNS_icon.ico -o sudomemoDNS.exe sudomemoDNS.py
+python -m nuitka --standalone --onefile -o WFCServerSwitcher.exe WFCServerSwitcher.py
 ```
 
-- Run `sudomemoDNS.exe`
+- Run `WFCServerSwitcher.exe`
