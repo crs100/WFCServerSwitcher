@@ -9,7 +9,7 @@ The setup process does not differ from what is shown at https://flipnot.es/setup
 
 First, make sure that your console is connected to the same network as this computer.
 
-If you have any issues, please 
+If you have any issues, please contact me at @acrust on Discord.
 
 ## Running on Windows:
 
