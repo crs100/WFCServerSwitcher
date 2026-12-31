@@ -3,6 +3,12 @@ WFCServerSwitcher, forked from sudomemoDNS v1.2
 
 ### This server will allow a user to rapidly switch between replacement Nintendo/Flipnote servers, without the need to enter Settings every time they wish to change the server. Also allows you to connect when your Internet Service Provider restricts your ability to use custom DNS.
 
+Currently supported servers:
+- Wiimmfi / Kaeru
+- RexiMemo
+- Harmony
+- Sudomemo
+
 ## Setup
 
 The setup process does not differ from what is shown at https://flipnot.es/setup except for the values to enter in your custom DNS settings.
