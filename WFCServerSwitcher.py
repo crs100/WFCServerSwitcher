@@ -199,6 +199,7 @@ try:
     {"type": "a", "name": "ugomemo.hatena.ne.jp", "value": servers[schoice]},
     {"type": "a", "name": "nas.nintendowifi.net", "value": servers[schoice]},
     {"type": "p", "name": "conntest.nintendowifi.net", "value":"conntest.nintendowifi.net"},
+    {"type": "p", "name": "ds.harmony.gallery", "value":"ds.harmony.gallery"} #hacky
     ]
 except Timeout:
     print("[ERROR] Unable to load DNS data: Connection timed out. Are you connected to the Internet?")
@@ -276,7 +277,12 @@ except PermissionError:
     print("[ERROR] Permission error: Check that you are running this as an administrator or root")
     exit(1)
 
-print("[INFO] WFCServerSwitcher is ready. Now waiting for DNS requests from your console...")
+if schoice != 1:
+    print("[INFO] WFCServerSwitcher is ready. Now waiting for DNS requests from your console...\n")
+    print("On Flipnote Studio, try to connect to Flipnote Hatena. This will connect you to the server you chose.\n")
+    print("When you want to switch servers, close and reopen WFCServerSwitcher. You do not need to restart Flipnote Studio.\n")
+else:
+    print("[INFO] WFCServerSwitcher is ready. Now waiting for DNS requests from your console...")
 
 if __name__ == '__main__':
     for s in servers:
